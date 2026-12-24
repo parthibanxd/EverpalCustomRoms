@@ -1,89 +1,139 @@
+
 # EverpalCustomRoms
 
-Unofficial Android builds for Xiaomi’s unified `everpal` device family.
+Unofficial Android builds for Xiaomi's unified `everpal` device family.
 
 ## ZeroOne OS 17 Classic
 
-**24 December 2026** · Android 17 · Unofficial test build
+![Android](https://img.shields.io/badge/Android-17-3DDC84?logo=android&logoColor=white)
+![Build](https://img.shields.io/badge/Build-Unofficial-orange)
+![Device](https://img.shields.io/badge/Device-Everpal-blue)
 
-| Download | Size |
-| --- | ---: |
-| [ROM ZIP](https://drive.google.com/file/d/15bhLxGkH9_szNx7Z-gWKLFzKZZTPUzcP/view?usp=drive_link) | 2.79 GiB |
-| [Boot image and recovery](https://drive.google.com/file/d/1EUgdTJ3h9wHqheFfR2FlQkat9SuFyKvv/view?usp=drive_link) | 128 MiB |
+| Build Information | Details |
+| --- | --- |
+| ROM | ZeroOne OS 17 Classic |
+| Android Version | Android 17 |
+| Build Date | 24 December 2026 |
+| Build Type | Unofficial |
 
-[Google Drive folder](https://drive.google.com/drive/folders/1NW2wZZaeIvzCrsRCrwijuEs1bH68wXG1?usp=drive_link) · [Report an issue](https://github.com/parthibanxd/EverpalCustomRoms/issues)
+**Tested on Redmi Note 11T 5G.**
+
+## Downloads
+
+| File | Size | Download |
+| --- | --- | --- |
+| ROM ZIP | 2.79 GiB | [Download](https://drive.google.com/file/d/15bhLxGkH9_szNx7Z-gWKLFzKZZTPUzcP/view?usp=drive_link) |
+| Boot Image / Recovery | 128 MiB | [Download](https://drive.google.com/file/d/1EUgdTJ3h9wHqheFfR2FlQkat9SuFyKvv/view?usp=drive_link) |
+
+[Download Folder](https://drive.google.com/drive/folders/1NW2wZZaeIvzCrsRCrwijuEs1bH68wXG1?usp=drive_link)
 
 <details>
-<summary>SHA-256 checksums</summary>
+<summary>SHA-256 Checksums</summary>
+
+### ROM ZIP
 
 ```text
-d0f55a58d336b4333a8221991a8a83074c1cfc56ecd0e9c29b7c8b501da97367  ZeroOne-v17-20261224-everpal-UNOFFICIAL-Classic.zip
-4f4e01a7817aad0d14559767e28e1b65f378489431d5cdcb28932432df3790da  boot.img
+d0f55a58d336b4333a8221991a8a83074c1cfc56ecd0e9c29b7c8b501da97367
+```
+
+### boot.img
+
+```text
+4f4e01a7817aad0d14559767e28e1b65f378489431d5cdcb28932432df3790da
 ```
 
 </details>
 
-## Devices
-
-| Device codename | Status |
-| --- | --- |
-| `evergo` | Clean install and first boot tested on the Redmi Note 11T 5G |
-| `evergreen` | Untested |
-| `opal` | Untested |
+## Important Notes
 
 > [!IMPORTANT]
-> This build reports a locked bootloader and green Verified Boot status regardless of the actual lock state. The vendor security patch level is 1 February 2024.
-
-## Installation
-
-These steps cover a clean install on the Redmi Note 11T 5G (`evergo`).
+> This build reports a locked bootloader and green Verified Boot status regardless of the actual bootloader state.
+>
+> Vendor security patch level: 1 February 2024.
 
 > [!WARNING]
-> Formatting data erases apps, accounts and internal storage. Back up your files to another device before you start.
+> A clean installation will erase all applications, accounts and internal storage. Back up your important data before proceeding.
+>
+> Make sure your bootloader is unlocked before flashing.
 
-### 1. Check the device and files
+## Installation Guide
 
-Use an unlocked bootloader, a reliable USB data cable and the latest [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Download the [ROM ZIP and `boot.img`](https://drive.google.com/drive/folders/1NW2wZZaeIvzCrsRCrwijuEs1bH68wXG1?usp=drive_link) and compare their SHA-256 hashes with the values above. Stop if either hash differs.
+### Requirements
 
-Boot into fastboot and check the device codename.
+- Unlocked bootloader
+- PC with ADB and Fastboot
+- USB data cable
+- [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+- Downloaded ROM ZIP and `boot.img`
 
-```sh
-fastboot getvar product
+### 1. Flash Recovery
+
+Boot your device into Fastboot mode and connect it to your PC.
+
+Flash the provided boot image:
+
+```bash
+fastboot flash boot boot.img
 ```
 
-Continue only if the result is `evergo`.
+Reboot into recovery:
 
-### 2. Start recovery
-
-ZeroOne recovery is included in `boot.img`. If the release requires a new recovery, flash its matching boot image first.
-
-```sh
-fastboot flash boot boot.img
+```bash
 fastboot reboot recovery
 ```
 
-If the matching recovery is already installed, skip the flash command.
+If the matching recovery is already installed, skip flashing the boot image.
 
-### 3. Install the ROM
+### 2. Install the ROM
 
-In recovery, select **Install update → ADB Sideload**. When prompted, run this command from the download folder.
+In recovery, select:
 
-```sh
-adb sideload ZeroOne-v17-20261224-everpal-UNOFFICIAL-Classic.zip
+**Install update → ADB Sideload**
+
+Run the following command on your PC:
+
+```bash
+adb sideload file.zip
 ```
 
-Wait for **Install completed with status 0** on the phone. If the transfer fails or recovery reports an error, stop before formatting or rebooting.
+Replace `file.zip` with the name of your downloaded ROM ZIP.
 
-### 4. Complete the clean install
+Wait until the installation completes successfully. If recovery reports an installation error, stop before proceeding.
 
-Choose **No** if recovery offers to reboot for additional packages. Select **Factory reset → Format data/factory reset** and confirm. Once recovery reports **Data wipe complete**, select **Reboot system now**.
+### 3. Format Data
 
-## Updates
+In recovery, select:
 
-This build is available for manual installation only. The [OTA feed](everpal.json) has no published updates.
+**Factory reset → Format data/factory reset**
 
-## Bug reports
+Confirm and wait until the data wipe is complete.
 
-Include the device codename, build date, installation method and steps to reproduce. Remove personal information and device identifiers from logs and screenshots.
+### 4. Reboot System
 
-Installation guide inspired by [Addster09/EverpalCustomRoms](https://github.com/Addster09/EverpalCustomRoms).
+Select **Reboot system now**.
+
+The first boot may take several minutes.
+
+## Credits
+
+Special thanks to:
+
+- ZeroOne OS developers and contributors
+- Android Open Source Project (AOSP)
+- Device tree maintainers
+- Kernel developers and maintainers
+- Vendor and hardware source contributors
+- All upstream developers and open-source projects
+- Everyone whose source code, patches, tools and resources contributed to building this ROM
+
+All credits belong to their respective developers, maintainers and contributors.
+
+## Disclaimer
+
+This is an unofficial custom ROM build provided as-is.
+
+Flash at your own risk. I am not responsible for bricked devices, data loss or any other issues caused by installing or using this ROM.
+
+---
+
+Built with ❤️ for the Everpal community.
