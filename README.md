@@ -116,15 +116,21 @@ The first boot may take several minutes.
 
 ## Credits
 
-Special thanks to:
+Special thanks to the developers and maintainers of the sources used to build this ROM:
 
+- **[Addster09](https://github.com/Addster09)**
+  - [Everpal Device Tree](https://github.com/Addster09/device_xiaomi_everpal)
+  - [Everpal Vendor Tree](https://github.com/Addster09/vendor_xiaomi_everpal)
+  - [Xiaomi MT6833 Kernel](https://github.com/Addster09/android_kernel_xiaomi_mt6833)
+- **[techyminati](https://github.com/techyminati)**
+  - [MediaTek IMS](https://github.com/techyminati/android_vendor_mediatek_ims)
+- **[LineageOS](https://github.com/LineageOS)**
+  - [MediaTek SEPolicy](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr/tree/lineage-24.0)
+  - [MediaTek Hardware](https://github.com/LineageOS/android_hardware_mediatek/tree/lineage-24.0)
+  - [Xiaomi Hardware](https://github.com/LineageOS/android_hardware_xiaomi/tree/lineage-24.0)
 - ZeroOne OS developers and contributors
 - Android Open Source Project (AOSP)
-- Device tree maintainers
-- Kernel developers and maintainers
-- Vendor and hardware source contributors
-- All upstream developers and open-source projects
-- Everyone whose source code, patches, tools and resources contributed to building this ROM
+- All upstream developers and open-source contributors.
 
 All credits belong to their respective developers, maintainers and contributors.
 
