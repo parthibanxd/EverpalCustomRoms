@@ -2,7 +2,28 @@
 
 Unofficial Android builds for Xiaomi’s unified `everpal` device family.
 
-## ZeroOne OS 17
+## ZeroOne OS 17 Classic
+
+**24 December 2026** · Android 17 · Unofficial test build
+
+| Download | Size |
+| --- | ---: |
+| [ROM ZIP](https://drive.google.com/file/d/15bhLxGkH9_szNx7Z-gWKLFzKZZTPUzcP/view?usp=drive_link) | 2.79 GiB |
+| [Boot image and recovery](https://drive.google.com/file/d/1EUgdTJ3h9wHqheFfR2FlQkat9SuFyKvv/view?usp=drive_link) | 128 MiB |
+
+[Google Drive folder](https://drive.google.com/drive/folders/1NW2wZZaeIvzCrsRCrwijuEs1bH68wXG1?usp=drive_link) · [Report an issue](https://github.com/parthibanxd/EverpalCustomRoms/issues)
+
+<details>
+<summary>SHA-256 checksums</summary>
+
+```text
+d0f55a58d336b4333a8221991a8a83074c1cfc56ecd0e9c29b7c8b501da97367  ZeroOne-v17-20261224-everpal-UNOFFICIAL-Classic.zip
+4f4e01a7817aad0d14559767e28e1b65f378489431d5cdcb28932432df3790da  boot.img
+```
+
+</details>
+
+## Devices
 
 | Device codename | Status |
 | --- | --- |
@@ -10,20 +31,19 @@ Unofficial Android builds for Xiaomi’s unified `everpal` device family.
 | `evergreen` | Untested |
 | `opal` | Untested |
 
-The Classic build is in private testing. No public download or OTA update is available yet.
-
-[Releases](https://github.com/parthibanxd/EverpalCustomRoms/releases) · [Report an issue](https://github.com/parthibanxd/EverpalCustomRoms/issues)
+> [!IMPORTANT]
+> This build reports a locked bootloader and green Verified Boot status regardless of the actual lock state. The vendor security patch level is 1 February 2024.
 
 ## Installation
 
-These steps cover a clean install on `evergo`. Follow the firmware requirements and device list in the release notes for your build.
+These steps cover a clean install on the Redmi Note 11T 5G (`evergo`).
 
 > [!WARNING]
 > Formatting data erases apps, accounts and internal storage. Back up your files to another device before you start.
 
 ### 1. Check the device and files
 
-Use an unlocked bootloader, a reliable USB data cable and the latest [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Download the ROM ZIP, `boot.img` and `SHA256SUMS` from the same release. Verify both files against the published checksums.
+Use an unlocked bootloader, a reliable USB data cable and the latest [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Download the [ROM ZIP and `boot.img`](https://drive.google.com/drive/folders/1NW2wZZaeIvzCrsRCrwijuEs1bH68wXG1?usp=drive_link) and compare their SHA-256 hashes with the values above. Stop if either hash differs.
 
 Boot into fastboot and check the device codename.
 
@@ -31,7 +51,7 @@ Boot into fastboot and check the device codename.
 fastboot getvar product
 ```
 
-Continue only if the result is `evergo` and the release lists your model.
+Continue only if the result is `evergo`.
 
 ### 2. Start recovery
 
@@ -46,10 +66,10 @@ If the matching recovery is already installed, skip the flash command.
 
 ### 3. Install the ROM
 
-In recovery, select **Install update → ADB Sideload**. Once the phone prompts you to send the package, replace `filename.zip` with the downloaded ZIP name and run the command below.
+In recovery, select **Install update → ADB Sideload**. When prompted, run this command from the download folder.
 
 ```sh
-adb sideload filename.zip
+adb sideload ZeroOne-v17-20261224-everpal-UNOFFICIAL-Classic.zip
 ```
 
 Wait for **Install completed with status 0** on the phone. If the transfer fails or recovery reports an error, stop before formatting or rebooting.
@@ -60,7 +80,7 @@ Choose **No** if recovery offers to reboot for additional packages. Select **Fac
 
 ## Updates
 
-For an existing ZeroOne installation, check the release notes for the supported upgrade path before flashing. The [OTA feed](everpal.json) stays empty until a verified build is published.
+This build is available for manual installation only. The [OTA feed](everpal.json) has no published updates.
 
 ## Bug reports
 
